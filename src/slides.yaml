@@ -196,14 +196,19 @@ slides:
     story:
       - "Roulston (2010) points out that participants often take up the interviewer's words and build on them, so the interviewer's talk is part of the data too. The theme of not knowing what to ask belongs to both of us."
       - "Casanave and Li (2015) describe framing as a verb, something we keep doing as we read and listen. I think themes work the same way. They are made, not found."
-    activity: pair
+    activity: together
     activityData:
       mine:
-        label: "My question"
+        label: "My question, minute 23"
         text: "Did you know the specific questions or information you didn't know you needed to know before coming?"
       his:
         label: "Jake, a few minutes later (paraphrased)"
         text: "He picks up my phrase and builds on it: new students are missing things they don't know they're missing."
+      button: "Put them together"
+      resetButton: "Pull them apart"
+      themeLabel: "Theme 1"
+      theme: "Knowing what to ask was the hardest part"
+      caption: "My question lent him words, and he made them his own. The theme belongs to both of us."
     comment:
       function: "Connecting"
       text: "In October I wrote that Jake and I made this theme together. In November I still tried to prove he made it alone. That's my stuck place, so I'm leaving it here where I'll see it."

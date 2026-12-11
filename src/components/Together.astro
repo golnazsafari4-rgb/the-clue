@@ -1,0 +1,69 @@
+---
+const { data } = Astro.props;
+---
+<div class="object together" data-together>
+  <div class="pair">
+    <div class="half mine">
+      <p class="lab">{data.mine.label}</p>
+      <p class="txt">{data.mine.text}</p>
+    </div>
+    <div class="half his">
+      <p class="lab">{data.his.label}</p>
+      <p class="txt">{data.his.text}</p>
+    </div>
+  </div>
+
+  <div class="joined" aria-live="polite" data-joined hidden>
+    <p class="theme"><span class="tl">{data.themeLabel}</span>{data.theme}</p>
+    <p class="cap">{data.caption}</p>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn" type="button" aria-pressed="false" data-join data-on={data.button} data-off={data.resetButton}>{data.button}</button>
+  </div>
+</div>
+
+<style>
+  .pair { display: flex; flex-direction: column; gap: 0.75rem; transition: gap 0.5s ease; }
+  .half {
+    max-width: 86%;
+    border-radius: 14px;
+    padding: 0.7rem 0.95rem;
+    transition: transform 0.55s cubic-bezier(0.5, 0, 0.2, 1), box-shadow 0.4s ease;
+  }
+  .mine { align-self: flex-start; background: var(--pen-wash); border: 1px solid #cfd7fb; border-bottom-left-radius: 4px; }
+  .his { align-self: flex-end; background: #fff; border: 1px solid var(--rule); border-bottom-right-radius: 4px; }
+  .lab { margin: 0 0 0.2rem; font-size: 0.85rem; color: var(--ink-soft); }
+  .txt { margin: 0; font-size: 1rem; line-height: 1.5; }
+
+  /* the two voices slide into each other */
+  .is-joined .pair { gap: 0; }
+  .is-joined .mine { transform: translateX(7%) rotate(-1.2deg); box-shadow: 0 2px 6px rgba(31, 42, 68, 0.08); }
+  .is-joined .his { transform: translate(-7%, -10px) rotate(1.2deg); box-shadow: 0 2px 6px rgba(31, 42, 68, 0.08); }
+
+  .joined {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem 0.9rem;
+    border-left: 4px solid var(--hl-yellow);
+    background: #fffbe0;
+    border-radius: 3px;
+  }
+  .is-joined .joined { animation: rise 0.5s ease-out 0.3s both; }
+  .theme { margin: 0; font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+  .theme .tl { display: block; font-size: 0.88rem; font-weight: 400; color: var(--ink-soft); margin-bottom: 0.15rem; }
+  .cap { margin: 0.45rem 0 0; font-style: italic; font-size: 0.98rem; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-together]').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('[data-join]')!;
+    const joined = box.querySelector<HTMLElement>('[data-joined]')!;
+    btn.addEventListener('click', () => {
+      const on = box.classList.toggle('is-joined');
+      joined.hidden = !on;
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = (on ? btn.dataset.off : btn.dataset.on) ?? '';
+    });
+  });
+</script>

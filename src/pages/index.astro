@@ -10,6 +10,7 @@ import Highlights from '../components/Highlights.astro';
 import Monster from '../components/Monster.astro';
 import Insider from '../components/Insider.astro';
 import Silence from '../components/Silence.astro';
+import Together from '../components/Together.astro';
 
 const d: any = loadYaml(raw);
 const m = d.meta;
@@ -21,6 +22,7 @@ const activities: Record<string, any> = {
   monster: Monster,
   insider: Insider,
   silence: Silence,
+  together: Together,
 };
 
 // *italic* in references becomes <em>italic</em>; everything else is escaped
@@ -100,12 +102,6 @@ const ref = (t: string) => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
                       </div>
                       <div class="activity">
                         {Activity && <Activity data={s.activityData} />}
-                        {s.activity === 'pair' && (
-                          <div class="object pair">
-                            <p class="bubble me"><span class="lab">{s.activityData.mine.label}</span>{s.activityData.mine.text}</p>
-                            <p class="bubble him"><span class="lab">{s.activityData.his.label}</span>{s.activityData.his.text}</p>
-                          </div>
-                        )}
                       </div>
                     </div>
                   </>
