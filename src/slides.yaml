@@ -1,12 +1,11 @@
 # ------------------------------------------------------------
 # All the words in the slide version live in this file.
-# (The scrolling version uses src/content.yaml.)
 # Edit text, commit, and the site rebuilds in about a minute.
 # Keep the indentation (spaces at the start of lines) as it is.
 # ------------------------------------------------------------
 
 meta:
-  title: "What I didn't know I needed to know (slides)"
+  title: "What I didn't know I needed to know"
   back: "Back"
   next: "Next"
   restart: "Start again"
