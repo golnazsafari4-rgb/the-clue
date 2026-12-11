@@ -1,0 +1,255 @@
+# ------------------------------------------------------------
+# All the words in the slide version live in this file.
+# (The scrolling version uses src/content.yaml.)
+# Edit text, commit, and the site rebuilds in about a minute.
+# Keep the indentation (spaces at the start of lines) as it is.
+# ------------------------------------------------------------
+
+meta:
+  title: "What I didn't know I needed to know (slides)"
+  back: "Back"
+  next: "Next"
+  restart: "Start again"
+  revealButton: "Add my December comment"
+  hideButton: "Hide my comment"
+  thoughtTag: "What I thought"
+  nowTag: "What I understand now"
+
+slides:
+  - type: title
+    name: "Title"
+    title: "What I didn't know I needed to know"
+    subtitle: "A story about my first semester of qualitative inquiry"
+    byline: "Golnaz Safari, Qualitative Research 1, Fall 2026"
+    begin: "Begin"
+
+  - type: intro
+    name: "It started with a clue"
+    title: "It started with a clue"
+    story:
+      - "This semester I interviewed Jake, an Iranian graduate student, about his first year in the United States. One idea from him stayed with me: new international students can't search for something they don't know exists. Before they can find good answers, someone has to hand them a clue."
+      - "Looking back, I was the new student this semester. I came into qualitative inquiry with a designer's habits and a lot of confidence, and I didn't know what I didn't know. Here are five clues I picked up along the way. For each one, I tell you what I thought first and what I understand now."
+      - "I also annotated this story the way I annotated Jake's transcript, with comments in the margin next to the words (Shelton & Coogler, 2025)."
+    comment:
+      function: "Documenting"
+      text: "Jake is a pseudonym. I paraphrase his words instead of quoting him, because this page is public."
+      open: true
+
+  # ---------------- Clue 1 ----------------
+  - type: thought
+    name: "Clue 1: what I thought"
+    clue: "Clue 1"
+    belief: "I thought coding was the thing to avoid, and my highlighter was just a way to see."
+    story:
+      - "Early in the semester, I read how Gerstenblatt (2013) turned interview data into collage portraits. I noticed that even her collage began by cutting the data into pieces, and I decided the real problem was not the cutting. It was losing the connections between the pieces."
+      - "Sword et al. (2018) showed me the same thing from another side: when researchers sorted the same data set into different categories, they came out with different findings."
+      - "So for Jake's interview, I chose annotating instead of coding (Shelton & Coogler, 2025). But before I wrote a single comment, I read the transcript and highlighted it in five colors: not knowing, sources, trust, feelings and status, and AI."
+
+  - type: now
+    name: "Clue 1: what I understand now"
+    clue: "Clue 1"
+    was: "My highlighter was just a way to see."
+    headline: "The colors I chose before reading were codes."
+    story:
+      - "I picked those five colors before Jake had a chance to show me what mattered, so they told me where to look. The categories shaped what I could find, just as Sword et al. (2018) warned, and I didn't see it happening in my own work."
+      - "The real thinking happened later, in the margins, where one comment could connect, question and reflect at the same time (Shelton & Coogler, 2025)."
+    activity: highlights
+    activityData:
+      caption: "A few of Jake's moments, in my words, with the colors I set before reading."
+      legendLabel: "My five colors"
+      lines:
+        - color: yellow
+          topic: "Not knowing"
+          text: "He didn't know a tax form existed until someone told him about it."
+        - color: cyan
+          topic: "Sources"
+          text: "Months later, he went back to his department's long instruction email to see what he had missed."
+        - color: green
+          topic: "Trust"
+          text: "For anything sensitive, he waited for a written answer from the office before acting."
+        - color: magenta
+          topic: "Feelings and status"
+          text: "Even a friendly visit to HR left him nervous for no reason."
+        - color: gray
+          topic: "AI"
+          text: "Today, AI is the first place he asks."
+      offButton: "Take the colors off"
+      onButton: "Put the colors back"
+      offCaption: "Without the boxes, it reads as one story: a student trying not to make a mistake he can't see coming."
+    comment:
+      function: "Reflexing"
+      text: "I saw Gerstenblatt's scissors right away and missed my own highlighter."
+
+  # ---------------- Clue 2 ----------------
+  - type: thought
+    name: "Clue 2: what I thought"
+    clue: "Clue 2"
+    belief: "I thought good research meant proving my reading was right."
+    story:
+      - "When I first read Peshkin (1988), I liked how he tracked his subjective I's while he was still in the field. But my main question was why he never took his list back to the people he studied to check it. In UX research, that's what we do: we test our findings with users."
+      - "I kept asking some version of that question all semester. Reading Stake (1995), I wondered how readers could trust conclusions that come from the researcher's own experience."
+      - "In my analysis of Jake's interview, I checked whether he raised ideas without my prompting, and I kept the AI theme balanced so my own excitement about AI wouldn't take over."
+
+  - type: now
+    name: "Clue 2: what I understand now"
+    clue: "Clue 2"
+    was: "Good research means proving my reading is right."
+    headline: "I can't check myself out of my own analysis."
+    story:
+      - "Shelton (2024) describes bias as a monster that researchers keep trying to kill with tools like triangulation and validity checks, and every one of those tools only feeds it. Peshkin (1988) says subjectivity is like a garment that can't be taken off."
+      - "So I stopped trying to step out. For me, quality now isn't proof that I wasn't there. It's showing how I was there."
+    activity: monster
+    activityData:
+      caption: "Here is what I fed my monster this semester."
+      feeds:
+        - label: "Ask participants if my reading is right"
+          eaten: "It ate the check with participants and grew another head."
+        - label: "Ask how readers can trust the findings"
+          eaten: "It ate the question about trust. Another head."
+        - label: "Check what Jake said without my prompting"
+          eaten: "It ate my unprompted-only rule. It's bigger now."
+        - label: "Keep the AI theme balanced"
+          eaten: "It ate my balancing act. Still hungry."
+      stopButton: "Stop trying to get rid of it"
+      stopCaption: "It's still here, and it always will be. Shelton (2024) suggests embracing the monster instead of fighting it, so I keep mine where I can see it: in the margins."
+      resetButton: "Start over"
+    comment:
+      function: "Questioning"
+      text: "Jake trusted a source because of who it was and whether it fit his case. Maybe readers trust qualitative work the same way. They need to see who is speaking."
+
+  # ---------------- Clue 3 ----------------
+  - type: thought
+    name: "Clue 3: what I thought"
+    clue: "Clue 3"
+    belief: "I thought being an insider would help me understand Jake better."
+    story:
+      - "Jake and I are both Iranian international students, and he is my friend. I expected that to make the interview easier and my reading deeper."
+      - "In the paper doll activity, I drew my researcher self with ears, as a reminder to listen to my participants and not only hear my own story in theirs (Shelton & Jones, 2025)."
+      - "Peshkin (1988) warns that when we identify strongly with participants, our own subjectivity can drown out their voices. I agreed with him, but I thought of it as a risk for other researchers."
+
+  - type: now
+    name: "Clue 3: what I understand now"
+    clue: "Clue 3"
+    was: "Being an insider will help me understand him."
+    headline: "Sharing a background opened the door. It didn't do the listening."
+    story:
+      - "When Jake compared life on a student visa to walking along a blade's edge, I understood so quickly that I never asked what he meant. I filled in his image with my own first year."
+      - "It happened again at my Thanksgiving fieldwork. Only afterward did I notice that eight of us had spoken Farsi all night while one guest waited for translations. Like Chaudhry (1997), I found that sharing a background with participants doesn't make the research simpler."
+    activity: insider
+    activityData:
+      prompt: "Jake compared life on a student visa to walking along the edge of a blade: one wrong step and you get hurt."
+      tabs:
+        - label: "What I heard"
+          text: "My own first year. One missing credit, one wrong form, and my status could be gone. I filled in his meaning with mine."
+        - label: "What I never asked"
+          text: "What did that pressure feel like for him? When did he feel it most? Was it the same for him as it was for me?"
+      figureCaption: "My researcher self from the paper doll activity."
+      figureAlt: "A hand-drawn paper doll of Golnaz as a researcher, holding a phone with the YARA app, a sign reading Human-Computer/AI Interaction, a camera and recorder, with a blue suitcase beside her and question marks and speech bubbles around her head."
+    comment:
+      function: "Decoding"
+      text: "Being an insider opened the door, and then I furnished the room myself. My paper doll's ears are for exactly this."
+
+  # ---------------- Clue 4 ----------------
+  - type: thought
+    name: "Clue 4: what I thought"
+    clue: "Clue 4"
+    belief: "I thought a good interview depended on good questions."
+    story:
+      - "I worked hard on my interview protocol. After peer feedback, I turned yes-or-no questions into invitations to tell stories, and I grew the guide from five questions to ten, with probes for each one (Jacob & Furgerson, 2012)."
+      - "I walked into the interview feeling ready, with plenty of follow-ups on the page. During the conversation, I kept reading my list to choose the next probe, and sometimes the list pulled my attention away from Jake."
+
+  - type: now
+    name: "Clue 4: what I understand now"
+    clue: "Clue 4"
+    was: "A good interview depends on good questions."
+    headline: "The pause was part of the answer."
+    story:
+      - "When I listened to the recording, the first thing I noticed was how quickly I filled silence. I usually spoke again less than half a second after Jake stopped, and his two strongest moments both came right after his longest pauses."
+      - "Roulston (2010) describes a stance that is neutral but interested, one that follows the participant's story without cutting it off. Shelton et al. (2026) call unexpected moments opportunities, not failures. A long pause is one of those moments."
+    activity: silence
+    activityData:
+      question: "Any other stories you want to share?"
+      askButton: "Ask the question"
+      nextButton: "Move to my next question"
+      waitingText: "Jake is thinking"
+      earlyText: "He says that's all, and the interview moves on. You came back in quickly, the way I usually did."
+      againButton: "Ask again"
+      storyText: "After a long pause, Jake says the hardest part for new students is that they don't even know what to ask about. It became the center of my analysis."
+      factText: "In the real interview, Jake paused for about two seconds before he said this."
+    comment:
+      function: "Flagging"
+      text: "For every future interview: count to three before I speak."
+
+  # ---------------- Clue 5 ----------------
+  - type: thought
+    name: "Clue 5: what I thought"
+    clue: "Clue 5"
+    belief: "I thought themes were waiting in the data for me to find."
+    story:
+      - "At first I imagined analysis as discovery. Jake said things, and my job was to find the patterns in them."
+      - "Around minute 23 of the interview, Jake didn't understand one of my questions. I rephrased it and asked whether he had known what information he needed before coming. A few minutes later, he picked up my words and built on them. By the end of the interview, that idea had become his closing message about new students."
+
+  - type: now
+    name: "Clue 5: what I understand now"
+    clue: "Clue 5"
+    was: "Themes are waiting in the data for me to find."
+    headline: "Jake and I made this theme together."
+    story:
+      - "Roulston (2010) points out that participants often take up the interviewer's words and build on them, so the interviewer's talk is part of the data too. The theme of not knowing what to ask belongs to both of us."
+      - "Casanave and Li (2015) describe framing as a verb, something we keep doing as we read and listen. I think themes work the same way. They are made, not found."
+    activity: pair
+    activityData:
+      mine:
+        label: "My question"
+        text: "Did you know the specific questions or information you didn't know you needed to know before coming?"
+      his:
+        label: "Jake, a few minutes later (paraphrased)"
+        text: "He picks up my phrase and builds on it: new students are missing things they don't know they're missing."
+    comment:
+      function: "Connecting"
+      text: "In October I wrote that Jake and I made this theme together. In November I still tried to prove he made it alone. That's my stuck place, so I'm leaving it here where I'll see it."
+
+  # ---------------- Closing ----------------
+  - type: list
+    name: "Clues for the next new researcher"
+    title: "Clues I'd hand the next new qualitative researcher"
+    items:
+      - "Your highlighter is a codebook. Use it on purpose, or not at all."
+      - "You can't remove yourself from your analysis, so write yourself into it (Shelton, 2024)."
+      - "Sharing a background with someone is a door, not an answer. Ask anyway."
+      - "Count to three before your next question."
+      - "Your words end up in the data too. Notice where they went (Roulston, 2010)."
+      - "Let theory move. Framing is a verb, not a box you fill in once (Casanave & Li, 2015)."
+
+  - type: text
+    name: "Where I'm still stuck"
+    title: "Where I'm still stuck"
+    story:
+      - "Part of me still wants the check. My UX training taught me to test findings with users, and I don't think that instinct is all wrong. I'm still working out the difference between asking a participant \"Did I get this right?\" and asking \"What did I miss?\" The first asks for a stamp of approval. The second keeps the conversation open, which is closer to how Shelton et al. (2025) brought their findings back to participants."
+      - "I also wonder how I'll keep reflexivity going in a dissertation that lasts years, with no class asking me to revisit my subjective I's. Pope and Shelton (2023) warn that it can easily become \"one and done.\" I don't want mine to be."
+
+  - type: text
+    name: "What this means for my next work"
+    title: "What this means for my next work"
+    story:
+      - "My dissertation asks what reliable AI means for international graduate students. Jake didn't trust an answer just because it was correct. He trusted it because of who said it and whether it fit his case."
+      - "So I can't study reliable AI only by measuring accuracy. I also need to listen to how people decide what to trust, and keep writing myself into the margins while I do. That is what qualitative inquiry will bring to my work."
+
+  - type: refs
+    name: "References"
+    title: "References"
+    items:
+      - "Casanave, C. P., & Li, Y. (2015). Novices' struggles with conceptual and theoretical framing in writing dissertations and papers for publication. *Publications, 3*(2), 104–119. https://doi.org/10.3390/publications3020104"
+      - "Chaudhry, L. N. (1997). Researching \"my people,\" researching myself: Fragments of a reflexive tale. *International Journal of Qualitative Studies in Education, 10*(4), 441–453. https://doi.org/10.1080/095183997237025"
+      - "Gerstenblatt, P. (2013). Collage portraits as a method of analysis in qualitative research. *International Journal of Qualitative Methods, 12*(1), 294–309. https://doi.org/10.1177/160940691301200114"
+      - "Jacob, S. A., & Furgerson, S. P. (2012). Writing interview protocols and conducting interviews: Tips for students new to the field of qualitative research. *The Qualitative Report, 17*(42), 1–10. https://doi.org/10.46743/2160-3715/2012.1718"
+      - "Peshkin, A. (1988). In search of subjectivity—One's own. *Educational Researcher, 17*(7), 17–21. https://doi.org/10.3102/0013189X017007017"
+      - "Pope, E. M., & Shelton, S. A. (2023). Revisiting Peshkin: Teaching reflexive practice through categorization. *Qualitative Research Journal, 23*(4), 397–408. https://doi.org/10.1108/QRJ-11-2022-0148"
+      - "Roulston, K. (2010). *Reflective interviewing: A guide to theory and practice*. SAGE."
+      - "Shelton, S. A. (2024). Queer(ing) the Bias Monster and subjectivities: Shifting from confessions to reflexivity. *International Review of Qualitative Research*. Advance online publication. https://doi.org/10.1177/19408447241245980"
+      - "Shelton, S. A., & Coogler, C. H. (2025). Ma(r)king themes: Annotating as thematic analysis. In J. R. Wolgemuth, K. W. Guyotte, & S. A. Shelton (Eds.), *Expanding approaches to thematic analysis: Creative engagements with qualitative data* (pp. 27–41). Routledge."
+      - "Shelton, S. A., Gu, S. Y., & Jones, A. M. (2026). *Unexpected moments in qualitative interviews: Considerations and strategies for navigating the unexpected and challenging in interviewing*. SAGE Research Methods Cases Part 1. SAGE. https://doi.org/10.4135/9781036242862"
+      - "Shelton, S. A., Hester, O. R., Sanders, S., Jolivette, K., Odom, K. P., Preast, J. L., Ma, W., Prewitt, N. B., & Pitzel, A. (2025). Strategies and examples for applying reflexivity in qualitative research: Before, during and after data collection. *Qualitative Research Journal*. Advance online publication. https://doi.org/10.1108/QRJ-02-2025-0072"
+      - "Shelton, S. A., & Jones, A. M. (2025). A layering of selves: Bias, subjectivity, and paper dolls. *International Review of Qualitative Research*. Advance online publication. https://doi.org/10.1177/19408447251319436"
+      - "Stake, R. E. (1995). *The art of case study research*. SAGE."
+      - "Sword, H., Blumenstein, M., Kwan, A., Shen, L., & Trofimova, E. (2018). Seven ways of looking at a data set. *Qualitative Inquiry, 24*(7), 499–508. https://doi.org/10.1177/1077800417729847"
