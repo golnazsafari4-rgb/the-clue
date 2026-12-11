@@ -1,0 +1,78 @@
+---
+import doll from '../researcher-self.js';
+const { data } = Astro.props;
+---
+<div class="object insider" data-tabs>
+  <div class="split">
+    <div class="words">
+      <p class="prompt">{data.prompt}</p>
+      <div class="tablist" role="tablist" aria-label="Two readings of Jake's image">
+        {data.tabs.map((t, i) => (
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id={`insider-tab-${i}`}
+            aria-controls={`insider-panel-${i}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >{t.label}</button>
+        ))}
+      </div>
+      {data.tabs.map((t, i) => (
+        <p class="panel" role="tabpanel" id={`insider-panel-${i}`} aria-labelledby={`insider-tab-${i}`} hidden={i !== 0}>{t.text}</p>
+      ))}
+    </div>
+    <figure class="doll">
+      <img src={doll} alt={data.figureAlt} width="480" height="480" loading="lazy" />
+      <figcaption>{data.figureCaption}</figcaption>
+    </figure>
+  </div>
+</div>
+
+<style>
+  .split { display: grid; grid-template-columns: 1fr 11rem; gap: 1.25rem; align-items: start; }
+  .prompt { margin: 0 0 1rem; font-size: 1.08rem; }
+  .tablist { display: flex; gap: 0.25rem; border-bottom: 1.5px solid var(--rule); margin-bottom: 0.9rem; }
+  .tab {
+    font: inherit; font-size: 0.98rem; font-weight: 500;
+    background: none; border: none; color: var(--ink-soft);
+    padding: 0.4rem 0.7rem; cursor: pointer;
+    border-bottom: 3px solid transparent; margin-bottom: -1.5px;
+  }
+  .tab[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--hl-magenta); }
+  .tab:hover { color: var(--pen); }
+  .panel { margin: 0; min-height: 4.8em; }
+  .doll { margin: 0; }
+  .doll img { border: 1px solid var(--rule); border-radius: 3px; background: #fff; }
+  .doll figcaption { font-size: 0.86rem; color: var(--ink-soft); margin-top: 0.4rem; line-height: 1.4; }
+  @media (max-width: 560px) {
+    .split { grid-template-columns: 1fr; }
+    .doll { max-width: 14rem; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((box) => {
+    const tabs = Array.from(box.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const select = (i: number) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls')!);
+        if (panel) panel.hidden = !on;
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          const n = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          select(n);
+          tabs[n].focus();
+        }
+      });
+    });
+  });
+</script>

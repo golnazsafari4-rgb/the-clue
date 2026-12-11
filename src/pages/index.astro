@@ -1,0 +1,85 @@
+---
+import { load as loadYaml } from 'js-yaml';
+import raw from '../content.yaml?raw';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource/kalam/400.css';
+import '../styles/global.css';
+import Clue from '../components/Clue.astro';
+import Highlights from '../components/Highlights.astro';
+import Monster from '../components/Monster.astro';
+import Insider from '../components/Insider.astro';
+import Silence from '../components/Silence.astro';
+import Together from '../components/Together.astro';
+
+const c: any = loadYaml(raw);
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const interactions: Record<string, any> = {
+  colors: Highlights,
+  monster: Monster,
+  insider: Insider,
+  silence: Silence,
+  together: Together,
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{c.title}</title>
+    <meta name="description" content={c.byline} />
+    <link rel="icon" href={`data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='9' width='26' height='14' rx='2' fill='%23ffec70' transform='skewX(-8)'/></svg>`} />
+  </head>
+  <body>
+    <main class="doc">
+      <div class="row">
+        <div class="sheet">
+          <h1 class="title"><span class="swipe">{c.title}</span></h1>
+          <p class="byline">{c.byline}</p>
+          <div class="intro">
+            {c.intro.map((p: string) => <p>{p}</p>)}
+          </div>
+        </div>
+        <aside class="margin intro-margin">
+          <div class="comment static">
+            <p class="who">Goli <em>({c.introNote.label})</em></p>
+            <p class="note">{c.introNote.text}</p>
+          </div>
+        </aside>
+      </div>
+
+      {c.clues.map((clue: any) => {
+        const Interaction = interactions[clue.id];
+        return (
+          <Clue clue={clue} revealButton={c.revealButton} hideButton={c.hideButton}>
+            {Interaction && <Interaction data={clue.interaction} base={base} />}
+          </Clue>
+        );
+      })}
+
+      <div class="row">
+        <div class="sheet closing">
+          <h2>{c.closing.cluesTitle}</h2>
+          <ul class="clue-list">
+            {c.closing.clues.map((t: string) => <li>{t}</li>)}
+          </ul>
+
+          <h2>{c.closing.stuckTitle}</h2>
+          <p>{c.closing.stuck}</p>
+
+          <h2>{c.closing.nextTitle}</h2>
+          <p>{c.closing.next}</p>
+
+          <section class="references" aria-labelledby="refs">
+            <h2 id="refs">References</h2>
+            {c.references.map((r: string) => <p>{r}</p>)}
+          </section>
+
+          <p class="footer">{c.footer}</p>
+        </div>
+        <aside class="margin"></aside>
+      </div>
+    </main>
+  </body>
+</html>

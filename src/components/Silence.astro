@@ -1,0 +1,101 @@
+---
+const { data } = Astro.props;
+---
+<div class="object silence" data-silence>
+  <div class="exchange">
+    <p class="bubble me"><span class="sr-only">Goli asks: </span>{data.question}</p>
+    <p class="bubble him" data-waiting hidden>
+      <span class="sr-only">{data.waitingText}</span>
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    </p>
+  </div>
+
+  <div aria-live="polite">
+    <p class="result" data-early hidden>{data.earlyText}</p>
+    <div data-story hidden>
+      <p class="result story">{data.storyText}</p>
+      <p class="fact">{data.factText}</p>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn" type="button" data-ask>{data.askButton}</button>
+    <button class="btn" type="button" data-next hidden>{data.nextButton}</button>
+    <button class="btn" type="button" data-again hidden>{data.againButton}</button>
+  </div>
+</div>
+
+<style>
+  .exchange { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 0.25rem; }
+  .bubble {
+    margin: 0; max-width: 85%;
+    padding: 0.55rem 0.9rem; border-radius: 14px;
+    font-size: 1.05rem;
+  }
+  .me { align-self: flex-start; background: var(--pen-wash); border: 1px solid #cfd7fb; border-bottom-left-radius: 4px; }
+  .him { align-self: flex-end; background: #fff; border: 1px solid var(--rule); border-bottom-right-radius: 4px; }
+  .dots { display: inline-flex; gap: 0.35rem; padding: 0.2rem 0.1rem; }
+  .dots i {
+    width: 0.5rem; height: 0.5rem; border-radius: 50%;
+    background: var(--ink-soft); opacity: 0.25;
+    animation: think 3s linear forwards;
+  }
+  .dots i:nth-child(2) { animation-delay: 1s; }
+  .dots i:nth-child(3) { animation-delay: 2s; }
+  @keyframes think { 0%, 30% { opacity: 0.25; } 33%, 100% { opacity: 0.9; } }
+  .result { margin: 1rem 0 0; }
+  .story { background: var(--hl-yellow); display: inline; padding: 0.1em 0.2em; line-height: 1.75; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  [data-story] { margin-top: 1rem; }
+  [data-story] .result { margin: 0; }
+  .fact { margin: 0.9rem 0 0; font-size: 0.98rem; color: var(--ink-soft); }
+</style>
+
+<script>
+  const WAIT = 3000;
+  document.querySelectorAll<HTMLElement>('[data-silence]').forEach((box) => {
+    const ask = box.querySelector<HTMLButtonElement>('[data-ask]')!;
+    const next = box.querySelector<HTMLButtonElement>('[data-next]')!;
+    const again = box.querySelector<HTMLButtonElement>('[data-again]')!;
+    const waiting = box.querySelector<HTMLElement>('[data-waiting]')!;
+    const early = box.querySelector<HTMLElement>('[data-early]')!;
+    const story = box.querySelector<HTMLElement>('[data-story]')!;
+    let timer: number | undefined;
+
+    const restartDots = () => {
+      box.querySelectorAll<HTMLElement>('.dots i').forEach((d) => {
+        d.style.animation = 'none';
+        void d.offsetWidth;
+        d.style.animation = '';
+      });
+    };
+
+    const start = () => {
+      early.hidden = true;
+      story.hidden = true;
+      waiting.hidden = false;
+      restartDots();
+      ask.hidden = true;
+      again.hidden = true;
+      next.hidden = false;
+      next.focus();
+      timer = window.setTimeout(() => {
+        waiting.hidden = true;
+        next.hidden = true;
+        story.hidden = false;
+        again.hidden = false;
+      }, WAIT);
+    };
+
+    ask.addEventListener('click', start);
+    again.addEventListener('click', start);
+
+    next.addEventListener('click', () => {
+      window.clearTimeout(timer);
+      waiting.hidden = true;
+      next.hidden = true;
+      early.hidden = false;
+      again.hidden = false;
+      again.focus();
+    });
+  });
+</script>

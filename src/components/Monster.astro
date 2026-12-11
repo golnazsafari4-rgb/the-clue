@@ -1,0 +1,154 @@
+---
+const { data } = Astro.props;
+---
+<div class="object monster" data-monster data-feeds={JSON.stringify(data.feeds.map((f) => f.eaten))} data-stop={data.stopCaption}>
+  <p class="caption">{data.caption}</p>
+
+  <div class="stage">
+    <svg viewBox="0 30 320 222" role="img" aria-label="A cartoon monster that grows a new head each time it is fed" data-svg></svg>
+  </div>
+
+  <p class="status" aria-live="polite" data-status></p>
+
+  <div class="btn-row feeds">
+    {data.feeds.map((f, i) => (
+      <button class="btn" type="button" data-feed={i}>{f.label}</button>
+    ))}
+  </div>
+  <div class="btn-row">
+    <button class="btn stop" type="button" data-stopbtn>{data.stopButton}</button>
+    <button class="btn" type="button" data-reset hidden>{data.resetButton}</button>
+  </div>
+</div>
+
+<style>
+  .stage { display: flex; justify-content: center; margin: 0 0 0.5rem; }
+  .stage svg { width: min(100%, 340px); height: auto; overflow: visible; }
+  .status { min-height: 1.6em; margin: 0; font-style: italic; text-align: center; }
+  .feeds { justify-content: center; }
+  .monster .btn-row:last-child { justify-content: center; }
+  .stop { border-color: var(--pen); color: var(--pen); }
+</style>
+
+<script>
+  const SVG = 'http://www.w3.org/2000/svg';
+
+  function el(name: string, attrs: Record<string, string | number>) {
+    const n = document.createElementNS(SVG, name);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+    return n;
+  }
+
+  function draw(svg: SVGSVGElement, fed: number, calm: boolean) {
+    svg.replaceChildren();
+    const ink = '#1f2a44';
+    const fill = calm ? '#fbd2ee' : '#f6a8dc';
+    const heads = 1 + fed;
+    const grow = 1 + fed * 0.13;
+    const cx = 160;
+    const bodyY = 205;
+    const rx = 58 * grow;
+    const ry = 34 * grow;
+    const reach = 70 + fed * 14;
+
+    const g = el('g', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+
+    // feet
+    for (const dx of [-0.55, 0.55]) {
+      g.append(el('ellipse', { cx: cx + rx * dx, cy: bodyY + ry - 4, rx: 14, ry: 8, fill, stroke: ink, 'stroke-width': 2.5 }));
+    }
+
+    // necks + heads
+    const span = heads === 1 ? 0 : Math.min(130, 40 + heads * 22);
+    const headPts: Array<[number, number]> = [];
+    for (let i = 0; i < heads; i++) {
+      const t = heads === 1 ? 0 : i / (heads - 1) - 0.5;
+      const ang = ((t * span) - 90) * (Math.PI / 180);
+      const hx = cx + Math.cos(ang) * reach;
+      const hy = bodyY - ry * 0.4 + Math.sin(ang) * reach;
+      headPts.push([hx, hy]);
+      const midX = (cx + hx) / 2 + t * 18;
+      const midY = (bodyY - ry * 0.5 + hy) / 2;
+      g.append(el('path', {
+        d: `M ${cx + t * rx * 0.9} ${bodyY - ry * 0.6} Q ${midX} ${midY} ${hx} ${hy + 14}`,
+        fill: 'none', stroke: ink, 'stroke-width': 13,
+      }));
+      g.append(el('path', {
+        d: `M ${cx + t * rx * 0.9} ${bodyY - ry * 0.6} Q ${midX} ${midY} ${hx} ${hy + 14}`,
+        fill: 'none', stroke: fill, 'stroke-width': 8,
+      }));
+    }
+
+    // body
+    g.append(el('ellipse', { cx, cy: bodyY, rx, ry, fill, stroke: ink, 'stroke-width': 2.5 }));
+
+    // heads on top
+    for (const [hx, hy] of headPts) {
+      g.append(el('circle', { cx: hx, cy: hy, r: 19, fill, stroke: ink, 'stroke-width': 2.5 }));
+      if (calm) {
+        g.append(el('path', { d: `M ${hx - 10} ${hy - 2} q 4 -5 8 0`, fill: 'none', stroke: ink, 'stroke-width': 2.2 }));
+        g.append(el('path', { d: `M ${hx + 2} ${hy - 2} q 4 -5 8 0`, fill: 'none', stroke: ink, 'stroke-width': 2.2 }));
+        g.append(el('path', { d: `M ${hx - 6} ${hy + 7} q 6 5 12 0`, fill: 'none', stroke: ink, 'stroke-width': 2.2 }));
+      } else {
+        g.append(el('circle', { cx: hx - 6, cy: hy - 3, r: 3.2, fill: ink }));
+        g.append(el('circle', { cx: hx + 6, cy: hy - 3, r: 3.2, fill: ink }));
+        g.append(el('path', {
+          d: `M ${hx - 9} ${hy + 6} l 3 4 l 3 -4 l 3 4 l 3 -4 l 3 4 l 3 -4`,
+          fill: 'none', stroke: ink, 'stroke-width': 2,
+        }));
+      }
+    }
+
+    if (calm) {
+      // a pen tucked under the body: it now lives in the margins
+      g.append(el('path', { d: `M ${cx + rx - 6} ${bodyY + 6} l 46 -26`, stroke: '#2446c4', 'stroke-width': 6 }));
+      g.append(el('path', { d: `M ${cx + rx + 40} ${bodyY - 20} l 6 -3`, stroke: ink, 'stroke-width': 6 }));
+    }
+
+    svg.append(g);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-monster]').forEach((box) => {
+    const svg = box.querySelector<SVGSVGElement>('[data-svg]')!;
+    const status = box.querySelector<HTMLElement>('[data-status]')!;
+    const feedBtns = Array.from(box.querySelectorAll<HTMLButtonElement>('[data-feed]'));
+    const stopBtn = box.querySelector<HTMLButtonElement>('[data-stopbtn]')!;
+    const resetBtn = box.querySelector<HTMLButtonElement>('[data-reset]')!;
+    const eaten: string[] = JSON.parse(box.dataset.feeds || '[]');
+    let fed = 0;
+    let calm = false;
+
+    const render = () => draw(svg, fed, calm);
+    render();
+
+    feedBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        if (calm) return;
+        fed += 1;
+        b.disabled = true;
+        status.textContent = eaten[Number(b.dataset.feed)] ?? '';
+        render();
+      });
+    });
+
+    stopBtn.addEventListener('click', () => {
+      calm = true;
+      feedBtns.forEach((b) => (b.disabled = true));
+      stopBtn.hidden = true;
+      resetBtn.hidden = false;
+      status.textContent = box.dataset.stop ?? '';
+      render();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      fed = 0;
+      calm = false;
+      feedBtns.forEach((b) => (b.disabled = false));
+      stopBtn.hidden = false;
+      resetBtn.hidden = true;
+      status.textContent = '';
+      render();
+      feedBtns[0]?.focus();
+    });
+  });
+</script>

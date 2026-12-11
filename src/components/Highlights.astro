@@ -1,0 +1,71 @@
+---
+const { data } = Astro.props;
+---
+<div class="object hl" data-hl>
+  <p class="caption">{data.caption}</p>
+
+  <p class="hl-legend" aria-label={data.legendLabel}>
+    {data.lines.map((l) => (
+      <span class={`hl-key hl-${l.color}`}><span class="sw" aria-hidden="true"></span>{l.topic}</span>
+    ))}
+  </p>
+
+  <p class="hl-text">
+    {data.lines.map((l) => (
+      <><mark class={`hl-${l.color}`}>{l.text}</mark>{' '}</>
+    ))}
+  </p>
+
+  <p class="hl-after" aria-live="polite" data-after hidden>{data.offCaption}</p>
+
+  <div class="btn-row">
+    <button class="btn" type="button" aria-pressed="false" data-toggle data-off={data.offButton} data-on={data.onButton}>{data.offButton}</button>
+  </div>
+</div>
+
+<style>
+  .hl-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0 0 1rem; font-size: 0.95rem; }
+  .hl-key { display: inline-flex; align-items: center; gap: 0.4rem; transition: opacity 0.4s ease; }
+  .sw { width: 0.9rem; height: 0.9rem; border-radius: 2px; display: inline-block; }
+  .hl-yellow .sw { background: var(--hl-yellow); }
+  .hl-cyan .sw { background: var(--hl-cyan); }
+  .hl-green .sw { background: var(--hl-green); }
+  .hl-magenta .sw { background: var(--hl-magenta); }
+  .hl-gray .sw { background: var(--hl-gray); }
+
+  .hl-text { margin: 0; font-size: 1.08rem; line-height: 1.85; }
+  mark {
+    color: inherit;
+    padding: 0.08em 0.15em;
+    border-radius: 2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-color 0.6s ease;
+  }
+  mark.hl-yellow { background: var(--hl-yellow); }
+  mark.hl-cyan { background: var(--hl-cyan); }
+  mark.hl-green { background: var(--hl-green); }
+  mark.hl-magenta { background: var(--hl-magenta); }
+  mark.hl-gray { background: var(--hl-gray); }
+
+  .is-off mark { background: transparent; }
+  .is-off .hl-key { opacity: 0.4; text-decoration: line-through; }
+
+  .hl-after {
+    margin: 1rem 0 0;
+    font-style: italic;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hl]').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const after = box.querySelector<HTMLElement>('[data-after]')!;
+    btn.addEventListener('click', () => {
+      const off = box.classList.toggle('is-off');
+      after.hidden = !off;
+      btn.setAttribute('aria-pressed', String(off));
+      btn.textContent = (off ? btn.dataset.on : btn.dataset.off) ?? '';
+    });
+  });
+</script>

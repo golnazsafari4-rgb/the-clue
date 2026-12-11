@@ -1,0 +1,64 @@
+---
+const { data } = Astro.props;
+---
+<div class="object together" data-together>
+  <div class="pair">
+    <div class="half mine">
+      <p class="lab">{data.mine.label}</p>
+      <p class="txt">{data.mine.text}</p>
+    </div>
+    <div class="half his">
+      <p class="lab">{data.his.label}</p>
+      <p class="txt">{data.his.text}</p>
+    </div>
+  </div>
+
+  <div class="joined" aria-live="polite" data-joined hidden>
+    <p class="theme"><span class="tl">{data.themeLabel}</span>{data.theme}</p>
+    <p class="cap">{data.caption}</p>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn" type="button" aria-pressed="false" data-join data-on={data.button} data-off={data.resetButton}>{data.button}</button>
+  </div>
+</div>
+
+<style>
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; transition: gap 0.5s ease; }
+  .half {
+    border-radius: 6px; padding: 0.75rem 0.9rem;
+    transition: transform 0.55s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.5s ease;
+  }
+  .mine { background: var(--pen-wash); border: 1px solid #cfd7fb; }
+  .his { background: #fff; border: 1px solid var(--rule); }
+  .lab { margin: 0 0 0.3rem; font-size: 0.86rem; color: var(--ink-soft); }
+  .txt { margin: 0; font-size: 1.02rem; }
+  .is-joined .pair { gap: 0; }
+  .is-joined .mine { transform: translateX(6%) rotate(-1deg); }
+  .is-joined .his { transform: translateX(-6%) rotate(1deg); }
+  .joined { margin-top: 1rem; }
+  .theme {
+    margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.4;
+  }
+  .theme .tl { display: block; font-size: 0.9rem; font-weight: 400; color: var(--ink-soft); }
+  .is-joined .theme { animation: rise 0.5s ease-out 0.25s both; }
+  .cap { margin: 0.5rem 0 0; font-style: italic; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 560px) {
+    .pair { grid-template-columns: 1fr; }
+    .is-joined .mine, .is-joined .his { transform: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-together]').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('[data-join]')!;
+    const joined = box.querySelector<HTMLElement>('[data-joined]')!;
+    btn.addEventListener('click', () => {
+      const on = box.classList.toggle('is-joined');
+      joined.hidden = !on;
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = (on ? btn.dataset.off : btn.dataset.on) ?? '';
+    });
+  });
+</script>
